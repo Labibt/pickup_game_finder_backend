@@ -8,7 +8,10 @@ import java.util.UUID;
 import lombok.*;
 
 @Entity
-@Table(name = "games")
+@Table(
+        name = "teams",
+        uniqueConstraints = @UniqueConstraint(name = "uk_game_side", columnNames = {"game_id", "side"})
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -37,20 +40,5 @@ public class Game {
     @OneToMany(mappedBy = "game", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Team> teams = new ArrayList<>(); // should contain exactly 2 teams (enforce in service)
 
-    @Column(name = "created_at", updatable = false, nullable = false)
-    private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
-
-    @PrePersist
-    protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
 }

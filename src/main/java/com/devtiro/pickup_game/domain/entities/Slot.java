@@ -11,9 +11,15 @@ import java.util.UUID;
 import lombok.*;
 
 @Entity
-@Table(name = "slots", indexes = {
-        @Index(columnList = "team_id", name = "idx_slot_team")
-})
+@Table(
+        name = "slots",
+        indexes = {
+                @Index(name = "idx_slot_team", columnList = "team_id")
+        },
+        uniqueConstraints = {
+                @UniqueConstraint(name = "uk_team_slot_idx", columnNames = {"team_id", "slot_index"})
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
