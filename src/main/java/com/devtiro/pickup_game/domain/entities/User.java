@@ -17,38 +17,33 @@ import lombok.*;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @Column(nullable = false, updatable = false)
+    private String id;   // This is the Keycloak user ID
 
-    // The Keycloak user ID - required for linking accounts
-    @Column(name = "keycloak_id", nullable = false, unique = true)
-    private String keycloakId;
-
-    // For app-level display, not authentication
     @Column(nullable = false)
     private String displayName;
 
     @Column(nullable = false, unique = true)
     private String email;
 
-    // Every user has 4 player identities
+    // Every user has 4 player identities (GK, DEF, MID, FWD)
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Player> playerIdentities = new ArrayList<>();
 
-    @Column(name = "created_at", updatable = false, nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
     @PrePersist
-    protected void onCreate() {
+    public void onCreate() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
-    protected void onUpdate() {
+    public void onUpdate() {
         updatedAt = LocalDateTime.now();
     }
 }
