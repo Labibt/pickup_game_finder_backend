@@ -1,6 +1,5 @@
-package com.devtiro.tickets.domain.entities;
+package com.devtiro.pickup_game.domain.entities;
 
-import com.devtiro.tickets.domain.entities.PlayerType;
 import jakarta.persistence.*;
 import java.util.UUID;
 import lombok.*;

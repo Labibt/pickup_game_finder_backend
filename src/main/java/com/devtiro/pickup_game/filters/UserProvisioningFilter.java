@@ -1,7 +1,7 @@
-package com.devtiro.tickets.filters;
+package com.devtiro.pickup_game.filters;
 
-import com.devtiro.tickets.domain.entities.User;
-import com.devtiro.tickets.repositories.UserRepository;
+import com.devtiro.pickup_game.domain.entities.User;
+import com.devtiro.pickup_game.repositories.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

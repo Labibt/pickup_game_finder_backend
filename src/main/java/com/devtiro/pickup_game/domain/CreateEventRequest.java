@@ -1,6 +1,6 @@
-package com.devtiro.tickets.domain;
+package com.devtiro.pickup_game.domain;
 
-import com.devtiro.tickets.domain.entities.EventStatusEnum;
+import com.devtiro.pickup_game.domain.entities.EventStatusEnum;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;

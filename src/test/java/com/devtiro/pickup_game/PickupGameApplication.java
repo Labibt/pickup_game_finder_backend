@@ -1,10 +1,10 @@
-package com.devtiro.tickets;
+package com.devtiro.pickup_game;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class TicketsApplicationTests {
+class PickupGameApplication {
 
   @Test
   void contextLoads() {

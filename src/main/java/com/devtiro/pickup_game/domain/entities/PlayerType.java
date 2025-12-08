@@ -1,4 +1,4 @@
-package com.devtiro.tickets.domain.entities;
+package com.devtiro.pickup_game.domain.entities;
 
 public enum PlayerType {
     GK,

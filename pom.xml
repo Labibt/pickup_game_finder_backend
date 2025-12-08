@@ -10,9 +10,9 @@
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>com.devtiro</groupId>
-  <artifactId>tickets</artifactId>
+  <artifactId>pickup_game_finder_backend</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <name>tickets</name>
+  <name>pickup_game_finder_backend</name>
   <description>An Event Ticket Platform</description>
   <url/>
   <licenses>
