@@ -19,9 +19,9 @@ public class Player {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-//    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-//    @JoinColumn(name = "user_id", nullable = false)
-//    private User user;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -39,5 +39,15 @@ public class Player {
 
     @Column(nullable = false)
     private double rating; // computed by PlayerService.findRating()
+
+    // Physical attributes
+    @Column(nullable = false)
+    private int age;
+
+    @Column(nullable = false)
+    private double height; // in cm
+
+    @Column(nullable = false)
+    private double bmi;
 
 }
