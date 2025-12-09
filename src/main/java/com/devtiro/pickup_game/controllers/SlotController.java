@@ -3,7 +3,6 @@ package com.devtiro.pickup_game.controllers;
 import static com.devtiro.pickup_game.util.JwtUtil.parseUserId;
 
 import com.devtiro.pickup_game.domain.dtos.SlotDto;
-import com.devtiro.pickup_game.mappers.SlotMapper;
 import com.devtiro.pickup_game.services.SlotService;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;

@@ -5,8 +5,6 @@ import static com.devtiro.pickup_game.util.JwtUtil.parseUserId;
 import com.devtiro.pickup_game.domain.dtos.GameDto;
 import com.devtiro.pickup_game.domain.dtos.JoinRequestDto;
 import com.devtiro.pickup_game.domain.dtos.SlotDto;
-import com.devtiro.pickup_game.mappers.GameMapper;
-import com.devtiro.pickup_game.mappers.SlotMapper;
 import com.devtiro.pickup_game.services.GameService;
 import jakarta.validation.Valid;
 import java.util.UUID;
