@@ -1,27 +1,30 @@
 package com.devtiro.pickup_game.mappers;
 
 import com.devtiro.pickup_game.domain.dtos.FieldDto;
+import com.devtiro.pickup_game.domain.dtos.GameDto;
 import com.devtiro.pickup_game.domain.entities.Field;
+import com.devtiro.pickup_game.domain.entities.Game;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.factory.Mappers;
+
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = GameMapper.class)
 public interface FieldMapper {
 
-    FieldMapper INSTANCE = Mappers.getMapper(FieldMapper.class);
-
-    // from DTO -> entity (creation); ignore id/createdAt
+    // Field creation: ignore id/timestamps
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
-    Field fromDto(FieldDto dto, String creatorId);
+    Field fromDto(FieldDto dto);
 
-    // entity -> dto
-    @Mapping(target = "id", source = "id")
-    @Mapping(target = "createdAt", source = "createdAt")
-    FieldDto toDto(Field entity);
+    // Field -> DTO
+    FieldDto toDto(Field field);
 
-    List<FieldDto> toDtoList(List<Field> list);
+    List<FieldDto> toDtoList(List<Field> fields);
+
+    // List of Games -> List of GameDto
+    List<GameDto> toGameDtoList(List<Game> games);
+
+    GameDto toGameDto(Game game);
 }

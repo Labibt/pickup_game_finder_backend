@@ -5,10 +5,13 @@ import static com.devtiro.pickup_game.util.JwtUtil.parseUserId;
 import com.devtiro.pickup_game.domain.dtos.FieldDto;
 import com.devtiro.pickup_game.domain.dtos.GameCreateDto;
 import com.devtiro.pickup_game.domain.dtos.GameDto;
+import com.devtiro.pickup_game.domain.entities.Field;
 import com.devtiro.pickup_game.mappers.FieldMapper;
 import com.devtiro.pickup_game.services.FieldService;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.UUID;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +22,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/fields")
 @RequiredArgsConstructor
-public class FieldController {
+public class
+
+FieldController {
 
     private final FieldService fieldService;
     private final FieldMapper fieldMapper;
@@ -30,8 +35,10 @@ public class FieldController {
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody FieldDto dto
     ) {
-        String userId = parseUserId(jwt); // optional: pass to service if you want to store creator
-        var created = fieldService.createField(fieldMapper.fromDto(dto, userId));
+        UUID userId = parseUserId(jwt) ; // optional: pass to service if you want to store creator
+        Field entity = fieldMapper.fromDto(dto);
+         // set manually, MapStruct does not handle extra params
+        Field created = fieldService.createField(entity);
         return new ResponseEntity<>(fieldMapper.toDto(created), HttpStatus.CREATED);
     }
 
@@ -56,8 +63,10 @@ public class FieldController {
             @PathVariable String fieldId,
             @Valid @RequestBody GameCreateDto dto
     ) {
-        String userId = parseUserId(jwt); // optional for auditing
-        var created = fieldService.createGameInField(fieldId, dto, userId);
+        UUID userId = parseUserId(jwt); // optional for auditing
+        Field entity = fieldMapper.fromDto(dto);
+         // set manually, MapStruct does not handle extra params
+        Field created = fieldService.createField(entity);
         return new ResponseEntity<>(fieldMapper.toGameDto(created), HttpStatus.CREATED);
     }
 }
