@@ -9,7 +9,7 @@ import lombok.*;
 
 @Entity
 @Table(
-        name = "teams",
+        name = "games",
         uniqueConstraints = @UniqueConstraint(name = "uk_game_side", columnNames = {"game_id", "side"})
 )
 @Getter

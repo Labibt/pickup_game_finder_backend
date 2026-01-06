@@ -1,8 +1,7 @@
 package com.devtiro.pickup_game.services.impl;
 
 import com.devtiro.pickup_game.domain.dtos.GameCreateDto;
-import com.devtiro.pickup_game.domain.entities.Field;
-import com.devtiro.pickup_game.domain.entities.Game;
+import com.devtiro.pickup_game.domain.entities.*;
 import com.devtiro.pickup_game.repositories.FieldRepository;
 import com.devtiro.pickup_game.repositories.GameRepository;
 import com.devtiro.pickup_game.services.FieldService;
@@ -41,7 +40,48 @@ public class FieldServiceImpl implements FieldService {
     }
 
     @Override
-    public Game createGameInField(UUID fieldId, GameCreateDto dto, UUID userId) {
-        throw new UnsupportedOperationException("Not implemented yet");
+    public Game createGameInField(UUID fieldId, GameCreateDto dto) {
+        // 1. Load field (fail fast)
+        Field field = fieldRepository.findById(fieldId)
+                .orElseThrow(() -> new IllegalArgumentException("Field not found"));
+
+        // 2. Create game
+        Game game = Game.builder()
+                .field(field)
+                .startTime(dto.getStartTime())
+                .endTime(dto.getEndTime())
+                .status(GameStatus.OPEN)
+                .build();
+
+        // 3. Create teams
+        Team teamA = createTeam(game, "A");
+        Team teamB = createTeam(game, "B");
+
+        game.getTeams().add(teamA);
+        game.getTeams().add(teamB);
+
+        // 4. Persist once (cascade does the rest)
+        return gameRepository.save(game);
     }
+
+    private Team createTeam(Game game, String side) {
+
+        Team team = Team.builder()
+                .game(game)
+                .side(side)
+                .build();
+
+        // create 7 empty slots
+        for (int i = 1; i <= 7; i++) {
+            Slot slot = Slot.builder()
+                    .team(team)
+                    .slotIndex(i)
+                    .build();
+
+            team.getSlots().add(slot);
+        }
+
+        return team;
+    }
+
 }

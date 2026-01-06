@@ -6,7 +6,9 @@ import com.devtiro.pickup_game.domain.dtos.FieldDto;
 import com.devtiro.pickup_game.domain.dtos.GameCreateDto;
 import com.devtiro.pickup_game.domain.dtos.GameDto;
 import com.devtiro.pickup_game.domain.entities.Field;
+import com.devtiro.pickup_game.domain.entities.Game;
 import com.devtiro.pickup_game.mappers.FieldMapper;
+import com.devtiro.pickup_game.mappers.GameMapper;
 import com.devtiro.pickup_game.services.FieldService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -60,13 +62,16 @@ FieldController {
     @PostMapping("/{fieldId}/games")
     public ResponseEntity<GameDto> createGame(
             @AuthenticationPrincipal Jwt jwt,
-            @PathVariable String fieldId,
+            @PathVariable UUID fieldId,
             @Valid @RequestBody GameCreateDto dto
     ) {
-        UUID userId = parseUserId(jwt); // optional for auditing
-        Field entity = fieldMapper.fromDto(dto);
-         // set manually, MapStruct does not handle extra params
-        Field created = fieldService.createField(entity);
-        return new ResponseEntity<>(fieldMapper.toGameDto(created), HttpStatus.CREATED);
+        UUID userId = parseUserId(jwt);
+
+        Game createdGame = fieldService.createGameInField(fieldId, dto);
+
+        return new ResponseEntity<>(
+                GameMapper.toDto(createdGame),
+                HttpStatus.CREATED
+        );
     }
 }

@@ -9,7 +9,7 @@ import org.mapstruct.Mapping;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring", uses = GameMapper.class)
+@Mapper(componentModel = "spring", uses = {GameMapper.class})
 public interface FieldMapper {
 
     // Field creation: ignore id/timestamps

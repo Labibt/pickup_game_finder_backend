@@ -12,7 +12,7 @@ import lombok.*;
 @Builder
 public class GameDto {
     private UUID id;
-    private String fieldId;
+    private UUID fieldId;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String status; // OPEN | LOCKED | ONGOING | COMPLETED
