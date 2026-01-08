@@ -35,8 +35,9 @@ public class FieldServiceImpl implements FieldService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<Game> listGamesForField(UUID fieldId) {
-        return gameRepository.findByFieldId(fieldId);
+    public List<Game> listGamesForField(String fieldId) {
+        UUID id = UUID.fromString(fieldId);
+        return gameRepository.findByFieldId(id);
     }
 
     @Override

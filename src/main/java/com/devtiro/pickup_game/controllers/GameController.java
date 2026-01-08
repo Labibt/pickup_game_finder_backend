@@ -5,8 +5,13 @@ import static com.devtiro.pickup_game.util.JwtUtil.parseUserId;
 import com.devtiro.pickup_game.domain.dtos.GameDto;
 import com.devtiro.pickup_game.domain.dtos.JoinRequestDto;
 import com.devtiro.pickup_game.domain.dtos.SlotDto;
+import com.devtiro.pickup_game.domain.entities.Game;
+import com.devtiro.pickup_game.mappers.GameMapper;
+import com.devtiro.pickup_game.mappers.SlotMapper;
 import com.devtiro.pickup_game.services.GameService;
 import jakarta.validation.Valid;
+
+import java.util.Optional;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,9 +32,10 @@ public class GameController {
     // Get game details (teams + slots)
     @GetMapping("/{gameId}")
     public ResponseEntity<GameDto> getGame(@PathVariable UUID gameId) {
-        var gameOpt = gameService.getGameDetails(gameId);
-        return gameOpt.map(gameMapper::toDto)
-                .map(ResponseEntity::ok)
+        Optional<Game> gameOpt = gameService.getGameDetails(gameId);
+        return gameOpt.map(game -> gameMapper.toDto((game)))
+                .map(dto->
+                        ResponseEntity.ok(dto))
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -41,7 +47,7 @@ public class GameController {
             @PathVariable UUID teamId,
             @Valid @RequestBody JoinRequestDto dto
     ) {
-        String userId = parseUserId(jwt);
+        UUID userId = parseUserId(jwt);
         var assignedSlot = gameService.joinTeam(gameId, teamId, userId, dto);
         return new ResponseEntity<>(slotMapper.toDto(assignedSlot), HttpStatus.CREATED);
     }

@@ -15,5 +15,5 @@ public interface FieldService {
 
     List<Game> listGamesForField(String fieldId);
 
-    Game createGameInField(String fieldId, GameCreateDto dto, String userId);
+    Game createGameInField(UUID fieldId, GameCreateDto dto);
 }

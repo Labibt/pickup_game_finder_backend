@@ -30,6 +30,7 @@ FieldController {
 
     private final FieldService fieldService;
     private final FieldMapper fieldMapper;
+    private final GameMapper gameMapper;
 
     // Create Field (creator userId optional; recorded if needed)
     @PostMapping
@@ -70,7 +71,7 @@ FieldController {
         Game createdGame = fieldService.createGameInField(fieldId, dto);
 
         return new ResponseEntity<>(
-                GameMapper.toDto(createdGame),
+                gameMapper.toDto(createdGame),
                 HttpStatus.CREATED
         );
     }
